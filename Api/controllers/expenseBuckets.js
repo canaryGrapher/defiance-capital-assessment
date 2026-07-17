@@ -1,4 +1,4 @@
-const ExpenseBucket = require('../schema/expenseBucket');
+const ExpenseBucket = require('../models/expenseBucket');
 const { SendData, ServerError, NotFound } = require('../helpers/response');
 
 const getUserId = user => {
