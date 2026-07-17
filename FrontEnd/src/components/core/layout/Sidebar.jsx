@@ -3,6 +3,7 @@ import { Layout, theme } from 'antd';
 import Sticky from 'react-stickynode';
 
 import Menu from './Menu';
+import ExpenseBucketsPanel from './ExpenseBucketsPanel';
 import AppContext from '../../../helpers/AppContext';
 
 const { useToken } = theme;
@@ -26,6 +27,11 @@ const Sidebar = props => {
     >
       <Sticky top="#topbar">
         <Menu />
+        {!collapsed && (
+          <div style={{ borderTop: '1px solid ' + token.colorBorder }}>
+            <ExpenseBucketsPanel />
+          </div>
+        )}
       </Sticky>
     </Sider>
   );

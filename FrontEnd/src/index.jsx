@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import Routes from './routes/index';
 import { AppProvider } from './helpers/AppContext';
 import { AuthContextProvider } from './helpers/core/AuthContext';
+import { ExpenseBucketsProvider } from './helpers/core/ExpenseBucketsContext';
 import { MessageProvider } from './helpers/core/MessageContext';
 import ThemeProvider from './helpers/core/ThemeProvider';
 import { ApiInterceptor } from './helpers/core/Api';
@@ -22,7 +23,9 @@ root.render(
         <MessageProvider>
           <ApiInterceptor>
             <AuthContextProvider>
-              <Routes />
+              <ExpenseBucketsProvider>
+                <Routes />
+              </ExpenseBucketsProvider>
             </AuthContextProvider>
           </ApiInterceptor>
         </MessageProvider>

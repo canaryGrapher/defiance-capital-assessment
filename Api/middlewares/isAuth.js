@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 
 // Mock user for testing
 const mockUser = {
-  id: '1',
+  id: '000000000000000000000001',
   email: 'test@meblabs.com',
   name: 'Test User',
   role: 'user'

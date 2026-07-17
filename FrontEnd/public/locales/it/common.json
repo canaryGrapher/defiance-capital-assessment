@@ -73,5 +73,11 @@
   },
   "validation": {
     "required": "Campo obbligatorio"
+  },
+  "expenseBuckets": {
+    "title": "Categorie di spesa",
+    "add": "Aggiungi categoria",
+    "namePlaceholder": "Nome categoria",
+    "getStarted": "Crea una categoria di spesa per iniziare"
   }
 }

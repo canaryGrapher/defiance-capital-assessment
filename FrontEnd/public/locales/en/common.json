@@ -73,5 +73,11 @@
   },
   "validation": {
     "required": "Required field"
+  },
+  "expenseBuckets": {
+    "title": "Expense buckets",
+    "add": "Add bucket",
+    "namePlaceholder": "Bucket name",
+    "getStarted": "Create an expense bucket to get started"
   }
 }
