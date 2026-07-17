@@ -79,5 +79,19 @@
     "add": "Add bucket",
     "namePlaceholder": "Bucket name",
     "getStarted": "Create an expense bucket to get started"
+  },
+  "entries": {
+    "addEntry": "Add entry",
+    "editEntry": "Edit entry",
+    "type": "Type",
+    "expense": "Expense",
+    "income": "Income",
+    "entryTitle": "Title",
+    "amount": "Amount",
+    "date": "Date",
+    "description": "Description",
+    "balance": "Balance",
+    "empty": "No entries yet",
+    "bucketNotFound": "Bucket not found"
   }
 }

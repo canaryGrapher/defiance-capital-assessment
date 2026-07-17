@@ -30,6 +30,30 @@ export const ExpenseBucketsProvider = ({ children }) => {
     []
   );
 
+  const replaceBucket = updated => setBuckets(prev => prev.map(b => (b._id === updated._id ? updated : b)));
+
+  const updateBucket = useCallback(
+    (id, data) => Api.patch(`/expenseBuckets/${id}`, data).then(res => replaceBucket(res.data)),
+    []
+  );
+
+  const addEntry = useCallback(
+    (bucketId, entry) => Api.post(`/expenseBuckets/${bucketId}/entries`, entry).then(res => replaceBucket(res.data)),
+    []
+  );
+
+  const updateEntry = useCallback(
+    (bucketId, entryId, data) =>
+      Api.patch(`/expenseBuckets/${bucketId}/entries/${entryId}`, data).then(res => replaceBucket(res.data)),
+    []
+  );
+
+  const removeEntry = useCallback(
+    (bucketId, entryId) =>
+      Api.delete(`/expenseBuckets/${bucketId}/entries/${entryId}`).then(res => replaceBucket(res.data)),
+    []
+  );
+
   useEffect(() => {
     if (authStatus !== AuthStatus.SignedIn) return;
 
@@ -46,9 +70,13 @@ export const ExpenseBucketsProvider = ({ children }) => {
       buckets,
       loadingBuckets,
       addBucket,
-      removeBucket
+      removeBucket,
+      updateBucket,
+      addEntry,
+      updateEntry,
+      removeEntry
     }),
-    [buckets, loadingBuckets, addBucket, removeBucket]
+    [buckets, loadingBuckets, addBucket, removeBucket, updateBucket, addEntry, updateEntry, removeEntry]
   );
 
   return <ExpenseBucketsContext.Provider value={exportedValue}>{children}</ExpenseBucketsContext.Provider>;

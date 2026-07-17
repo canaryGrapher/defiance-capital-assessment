@@ -79,5 +79,19 @@
     "add": "Aggiungi categoria",
     "namePlaceholder": "Nome categoria",
     "getStarted": "Crea una categoria di spesa per iniziare"
+  },
+  "entries": {
+    "addEntry": "Aggiungi voce",
+    "editEntry": "Modifica voce",
+    "type": "Tipo",
+    "expense": "Spesa",
+    "income": "Entrata",
+    "entryTitle": "Titolo",
+    "amount": "Importo",
+    "date": "Data",
+    "description": "Descrizione",
+    "balance": "Saldo",
+    "empty": "Nessuna voce",
+    "bucketNotFound": "Categoria non trovata"
   }
 }
