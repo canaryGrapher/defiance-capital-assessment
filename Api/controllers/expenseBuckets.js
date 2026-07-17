@@ -91,6 +91,25 @@ module.exports.addEntry = async (req, res, next) => {
   }
 };
 
+module.exports.updateEntry = async (req, res, next) => {
+  try {
+    const userId = getUserId(req.user);
+    const bucket = await ExpenseBucket.findOne({ _id: req.params.bucketId, user: userId });
+
+    if (!bucket) return next(NotFound());
+
+    const entry = bucket.entries.id(req.params.entryId);
+    if (!entry) return next(NotFound());
+
+    Object.assign(entry, req.body);
+    await bucket.save();
+
+    return next(SendData(bucket));
+  } catch (err) {
+    return next(ServerError(err));
+  }
+};
+
 module.exports.removeEntry = async (req, res, next) => {
   try {
     const userId = getUserId(req.user);

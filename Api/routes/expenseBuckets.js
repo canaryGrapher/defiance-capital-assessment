@@ -16,4 +16,13 @@ router
   .patch(validator({ params: 'id', body: 'updateExpenseBucket' }), isAuth, controller.update)
   .delete(validator({ params: 'id' }), isAuth, controller.delete);
 
+router
+  .route('/:bucketId/entries')
+  .post(validator({ body: 'createExpenseBucketEntry' }), isAuth, controller.addEntry);
+
+router
+  .route('/:bucketId/entries/:entryId')
+  .patch(validator({ body: 'updateExpenseBucketEntry' }), isAuth, controller.updateEntry)
+  .delete(isAuth, controller.removeEntry);
+
 module.exports = router;
