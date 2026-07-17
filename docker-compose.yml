@@ -20,7 +20,7 @@ services:
     depends_on:
       - mongo
     ports:
-      - "3000:3000"
+      - "4000:4000"
       - "587:587"
     volumes:
       - ./Api:/data
@@ -35,5 +35,5 @@ services:
     volumes:
       - ./FrontEnd:/data
     working_dir: /data
-    command: [sh, -c, "npm rebuild esbuild && npm start"]
+    command: [ sh, -c, "npm rebuild esbuild && npm start" ]
     stdin_open: true

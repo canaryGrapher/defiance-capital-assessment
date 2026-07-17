@@ -10,7 +10,7 @@ const response = require('./middlewares/response');
 const passport = require('./middlewares/passport');
 const trimmer = require('./middlewares/trimmer');
 const limiter = require('./middlewares/limiter');
-const tswagger = require('./middlewares/tswagger');
+
 const { validator } = require('./middlewares/validator');
 
 const { SendData, NotFound } = require('./helpers/response');
@@ -22,10 +22,18 @@ const app = express();
 
 const server = createServer(app);
 
+const corsOrigins = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : [];
+
 app.use(
   cors({
     credentials: true,
-    origin: process.env.CORS_ORIGIN,
+    origin: (origin, callback) => {
+      if (!origin || corsOrigins.indexOf(origin) !== -1 || corsOrigins.includes('*')) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
     allowedHeaders: ['content-type'],
     exposedHeaders: ['x-total-count', 'x-next-key']
   })
@@ -36,11 +44,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(trimmer());
-app.use(tswagger());
+
 app.use(passport());
 app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 app.use((req, res, next) => {
-  req.io = io;
+  // req.io = io;
   return next();
 });
 
